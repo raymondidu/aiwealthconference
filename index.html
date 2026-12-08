@@ -201,7 +201,7 @@ details summary::-webkit-details-marker{display:none}
 (function(){var A='#C6F432';var cards=document.querySelectorAll('.ticket');
 function pick(id){cards.forEach(function(c){var on=c.dataset.id===id;c.style.background=on?'#1A2430':'#0B0F14';c.style.borderColor=on?A:'#263140';c.querySelector('.tag').style.background=on?A:'#AEB7C2';c.setAttribute('aria-pressed',on);if(on){document.getElementById('selName').textContent=c.dataset.name;document.getElementById('selPrice').textContent=c.dataset.price;}});}
 cards.forEach(function(c){c.addEventListener('click',function(){pick(c.dataset.id)})});pick('standard');
-var STRIPE={early:'',standard:'',squad:'',vip:''};
+var STRIPE={early:'https://buy.stripe.com/8x26oH5IJb8M0ULd07cZa06',standard:'https://buy.stripe.com/eVq00jb33ekY9rh4tBcZa07',squad:'https://buy.stripe.com/5kQcN5dbb7WA8nd6BJcZa08',vip:'https://buy.stripe.com/aFafZh6MN1yceLBf8fcZa09'};
 var sel='standard';var ref=new URLSearchParams(location.search).get('ref');
 function payUrl(){var u=STRIPE[sel];if(!u)return '';if(ref)u+=(u.indexOf('?')<0?'?':'&')+'client_reference_id='+encodeURIComponent(ref);return u;}
 cards.forEach(function(c){c.addEventListener('click',function(){sel=c.dataset.id;document.getElementById('soonMsg').style.display='none';})});
